@@ -109,3 +109,10 @@ export const DEFAULTS = {
   ambient: 22,
   overfillGrams: 1400,
 } as const;
+
+/** Water that cooks the rice fully: what it absorbs plus what boils off meanwhile. */
+export function recommendedWater(type: RiceType, riceGrams: number): number {
+  const { absorption, cookSeconds } = RICE[type];
+  const steamPerSecond = 0.1; // at full power
+  return Math.round((absorption * riceGrams + steamPerSecond * cookSeconds + 30) / 10) * 10;
+}

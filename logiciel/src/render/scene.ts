@@ -58,9 +58,9 @@ export class CookerScene {
     this.model.pot.userData['action'] = 'togglePot';
     this.targets = [this.model.root, this.cord.group];
 
-    this.camera.position.set(2.1, 5.1, 5.6);
+    this.camera.position.set(2.15, 5.3, 6.0);
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
-    this.controls.target.set(0, 1.2, 0);
+    this.controls.target.set(0, 1.3, 0);
     this.controls.enableDamping = true;
     this.controls.minDistance = 2;
     this.controls.maxDistance = 12;

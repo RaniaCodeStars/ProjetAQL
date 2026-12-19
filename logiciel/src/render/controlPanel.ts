@@ -74,7 +74,7 @@ export class ControlPanel {
     for (const name of LED_NAMES) {
       const { x, y, label, color } = LEDS[name];
       labels.fillText(label, (x + 0.045 + WIDTH / 2) * PIXELS, (HEIGHT / 2 - y) * PIXELS);
-      const material = new THREE.MeshStandardMaterial({ color: 0x3a3f47, emissive: color, emissiveIntensity: 0, roughness: 0.3 });
+      const material = new THREE.MeshStandardMaterial({ color: 0x23272d, emissive: color, emissiveIntensity: 0, roughness: 0.3, toneMapped: false });
       const led = new THREE.Mesh(new THREE.SphereGeometry(0.019, 20, 12), material);
       led.position.set(x, y, FACE + 0.004);
       this.leds.set(name, material);
@@ -117,7 +117,7 @@ export class ControlPanel {
   }
 
   update(visuals: Visuals, dt: number): void {
-    for (const [name, material] of this.leds) material.emissiveIntensity = visuals.leds[name] ? 2.6 : 0;
+    for (const [name, material] of this.leds) material.emissiveIntensity = visuals.leds[name] ? 1 : 0;
     for (const button of this.buttons) {
       const id = String(button.userData['action']);
       const amount = Math.max(0, (this.pressed.get(id) ?? 0) - dt * 5);
