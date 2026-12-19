@@ -1,0 +1,55 @@
+# Traceability matrix
+
+Links each requirement in [requirements.md](requirements.md) to its code and tests.
+Paths are relative to `logiciel/`. Each test title carries the tag of the
+requirement it covers, for example `[REQ-10]`.
+
+`tests/traceability.test.ts` fails if a requirement is missing here, if a file does
+not exist, or if a listed test file does not contain the requirement's tag.
+
+"Planned" marks work in a later milestone. None may remain at delivery.
+
+| REQ | Modules | Tests |
+|---|---|---|
+| REQ-01 | src/sim/profiles.ts, src/sim/controller.ts | tests/sim/cycle.test.ts |
+| REQ-02 | src/sim/profiles.ts, src/sim/controller.ts | tests/sim/cycle.test.ts |
+| REQ-03 | src/sim/controller.ts, src/sim/plant.ts | tests/sim/cycle.test.ts |
+| REQ-04 | src/sim/controller.ts | tests/sim/cycle.test.ts |
+| REQ-05 | src/sim/controller.ts | tests/sim/safety.test.ts |
+| REQ-06 | src/sim/controller.ts | tests/sim/cycle.test.ts |
+| REQ-07 | src/sim/controller.ts | tests/sim/cycle.test.ts |
+| REQ-08 | src/sim/controller.ts | tests/sim/cycle.test.ts |
+| REQ-09 | src/sim/controller.ts | tests/sim/cycle.test.ts |
+| REQ-10 | src/sim/controller.ts | tests/sim/safety.test.ts |
+| REQ-11 | src/sim/controller.ts | tests/sim/safety.test.ts |
+| REQ-12 | src/sim/hardware.ts, src/sim/simulation.ts | tests/sim/safety.test.ts |
+| REQ-13 | src/sim/profiles.ts, src/sim/hardware.ts | tests/sim/physics.test.ts |
+| REQ-14 | src/sim/profiles.ts, src/sim/hardware.ts | tests/sim/physics.test.ts |
+| REQ-15 | src/sim/hardware.ts | tests/sim/physics.test.ts |
+| REQ-16 | src/sim/profiles.ts | tests/sim/physics.test.ts |
+| REQ-17 | src/sim/simulation.ts | tests/sim/physics.test.ts |
+| REQ-18 | src/sim/hardware.ts | tests/sim/physics.test.ts |
+| REQ-19 | src/sim/clock.ts, src/sim/simulation.ts | tests/sim/physics.test.ts |
+| REQ-20 | ../documents/traceability.md | tests/traceability.test.ts |
+| REQ-21 | Planned (milestone 2) | Planned |
+| REQ-22 | package.json | Planned (milestone 6) |
+| REQ-23 | ../documents/requirements.md, package.json | tests/traceability.test.ts |
+| REQ-24 | Planned (milestone 6) | Planned |
+| REQ-25 | src/sim/simulation.ts, eslint.config.js, tsconfig.sim.json | tests/sim/physics.test.ts |
+| REQ-26 | src/sim/random.ts, src/sim/clock.ts, src/sim/simulation.ts | tests/sim/physics.test.ts |
+| REQ-27 | src/sim/stateMachine.ts | tests/sim/stateMachine.test.ts |
+| REQ-28 | src/sim/plant.ts | tests/sim/physics.test.ts |
+| REQ-29 | src/sim/controller.ts | tests/sim/cycle.test.ts |
+| REQ-30 | Planned (milestone 2) | Planned |
+| REQ-31 | Planned (milestone 2) | Planned |
+| REQ-32 | Planned (milestone 4) | Planned |
+| REQ-33 | src/sim/simulation.ts | tests/sim/stateMachine.test.ts |
+| REQ-34 | src/sim/simulation.ts, src/sim/clock.ts | tests/sim/physics.test.ts |
+| REQ-35 | src/sim/profiles.ts, src/sim/plant.ts | tests/sim/cycle.test.ts |
+| REQ-36 | src/sim/simulation.ts | tests/sim/physics.test.ts |
+| REQ-37 | src/sim/controller.ts | tests/sim/safety.test.ts |
+| REQ-38 | src/sim/plant.ts, src/sim/simulation.ts | tests/sim/safety.test.ts |
+| REQ-39 | src/sim/plant.ts | tests/sim/safety.test.ts |
+| REQ-40 | src/sim/controller.ts, src/sim/hardware.ts | tests/sim/safety.test.ts |
+| REQ-41 | src/sim/hardware.ts, src/sim/controller.ts | tests/sim/safety.test.ts |
+| REQ-42 | tsconfig.json, eslint.config.js | tests/traceability.test.ts |
