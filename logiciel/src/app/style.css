@@ -1,0 +1,4 @@
+* { box-sizing: border-box; }
+html, body, #app { height: 100%; margin: 0; }
+#scene { height: 100%; overflow: hidden; }
+#scene canvas { display: block; }
