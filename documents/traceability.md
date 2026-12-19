@@ -20,9 +20,9 @@ not exist, or if a listed test file does not contain the requirement's tag.
 | REQ-07 | src/sim/controller.ts, src/render/controlPanel.ts | tests/sim/cycle.test.ts, tests/render/visuals.test.ts |
 | REQ-08 | src/sim/controller.ts, src/ui/buzzer.ts | tests/sim/cycle.test.ts |
 | REQ-09 | src/sim/controller.ts, src/render/controlPanel.ts, src/ui/controls.ts | tests/sim/cycle.test.ts, tests/e2e/controls.spec.ts |
-| REQ-10 | src/sim/controller.ts | tests/sim/safety.test.ts |
+| REQ-10 | src/sim/controller.ts | tests/sim/safety.test.ts, tests/e2e/controls.spec.ts |
 | REQ-11 | src/sim/controller.ts | tests/sim/safety.test.ts |
-| REQ-12 | src/sim/hardware.ts, src/sim/simulation.ts | tests/sim/safety.test.ts |
+| REQ-12 | src/sim/hardware.ts, src/sim/simulation.ts, src/ui/telemetryPanel.ts | tests/sim/safety.test.ts, tests/e2e/faults.spec.ts |
 | REQ-13 | src/sim/profiles.ts, src/sim/hardware.ts | tests/sim/physics.test.ts |
 | REQ-14 | src/sim/profiles.ts, src/sim/hardware.ts | tests/sim/physics.test.ts |
 | REQ-15 | src/sim/hardware.ts | tests/sim/physics.test.ts |
@@ -47,9 +47,9 @@ not exist, or if a listed test file does not contain the requirement's tag.
 | REQ-34 | src/sim/simulation.ts, src/sim/clock.ts, src/ui/controls.ts | tests/sim/physics.test.ts, tests/e2e/controls.spec.ts |
 | REQ-35 | src/sim/profiles.ts, src/sim/plant.ts, src/ui/controls.ts | tests/sim/cycle.test.ts, tests/ui/ui.test.ts |
 | REQ-36 | src/sim/simulation.ts, src/ui/telemetry.ts, src/ui/telemetryPanel.ts, src/ui/chart.ts, src/ui/history.ts | tests/sim/physics.test.ts, tests/ui/ui.test.ts, tests/e2e/controls.spec.ts |
-| REQ-37 | src/sim/controller.ts | tests/sim/safety.test.ts |
-| REQ-38 | src/sim/plant.ts, src/sim/simulation.ts, src/render/visuals.ts | tests/sim/safety.test.ts, tests/render/visuals.test.ts |
-| REQ-39 | src/sim/plant.ts | tests/sim/safety.test.ts |
-| REQ-40 | src/sim/controller.ts, src/sim/hardware.ts | tests/sim/safety.test.ts |
-| REQ-41 | src/sim/hardware.ts, src/sim/controller.ts | tests/sim/safety.test.ts |
+| REQ-37 | src/sim/controller.ts, src/ui/controls.ts | tests/sim/safety.test.ts, tests/e2e/faults.spec.ts |
+| REQ-38 | src/sim/plant.ts, src/render/effects.ts, src/ui/controls.ts | tests/sim/safety.test.ts, tests/render/visuals.test.ts, tests/e2e/faults.spec.ts |
+| REQ-39 | src/sim/plant.ts, src/ui/controls.ts | tests/sim/safety.test.ts, tests/e2e/faults.spec.ts |
+| REQ-40 | src/sim/controller.ts, src/sim/hardware.ts, src/ui/controls.ts | tests/sim/safety.test.ts, tests/e2e/faults.spec.ts |
+| REQ-41 | src/sim/hardware.ts, src/sim/controller.ts, src/ui/controls.ts | tests/sim/safety.test.ts, tests/e2e/faults.spec.ts |
 | REQ-42 | tsconfig.json, eslint.config.js | tests/traceability.test.ts |

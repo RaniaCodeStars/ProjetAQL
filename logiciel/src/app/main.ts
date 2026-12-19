@@ -63,7 +63,8 @@ const telemetry = new TelemetryPanel(() => {
 });
 const banner = el('p', { class: 'banner', role: 'alert', 'data-testid': 'banner', hidden: '' });
 const view = el('main', { id: 'scene', 'aria-label': 'Vue 3D du cuiseur de riz' }, banner);
-document.querySelector('#app')?.append(controls.root, view, telemetry.root);
+const dock = el('div', { class: 'dock' }, controls.faults, telemetry.journal);
+document.querySelector('#app')?.append(controls.root, el('div', { class: 'center' }, view, dock), telemetry.root);
 const scene = new CookerScene(view, onSceneAction);
 
 /** Handles events logged since the last frame. */

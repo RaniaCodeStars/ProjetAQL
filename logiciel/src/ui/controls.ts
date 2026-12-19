@@ -1,5 +1,5 @@
 import { COOK_MODES, LIMITS } from '../sim/profiles';
-import type { Command, CookMode, Snapshot } from '../sim/types';
+import type { Command, CookMode, SensorCondition, Snapshot } from '../sim/types';
 import { button, el, section, select, setText, slider, toggle } from './dom';
 import { formatNumber, MARKET_TEXT, MODE_TEXT, RICE_TEXT } from './text';
 
@@ -15,6 +15,8 @@ const SUPPLY_TEXT = { '0.9': 'Basse (-10 %)', '1': 'Nominale', '1.1': 'Haute (+1
 /** Left panel: every control, kept in step with the engine's snapshot. */
 export class ControlsPanel {
   readonly root: HTMLElement;
+  /** Fault buttons, shown under the 3D view. */
+  readonly faults: HTMLElement;
   private readonly updates: ((s: Snapshot, speed: number) => void)[] = [];
 
   constructor(handlers: ControlHandlers) {
@@ -26,6 +28,7 @@ export class ControlsPanel {
       this.supplySection(handlers),
       this.simulationSection(handlers),
     );
+    this.faults = this.faultSection(handlers);
   }
 
   update(s: Snapshot, speed: number): void {
@@ -90,8 +93,8 @@ export class ControlsPanel {
       rice.update(s.riceGrams, s.operating);
       water.update(s.freeWaterGrams + s.absorbedWaterGrams, s.operating);
       refillButton.disabled = s.operating;
-      setText(lid, s.lidOpen ? 'Fermer le couvercle' : 'Ouvrir le couvercle');
-      setText(pot, s.potPresent ? 'Retirer la marmite' : 'Remettre la marmite');
+      setText(lid, s.lidOpen ? 'Fermer couvercle' : 'Ouvrir couvercle');
+      setText(pot, s.potPresent ? 'Retirer marmite' : 'Remettre marmite');
     });
     return section(
       'Marmite',
@@ -141,5 +144,42 @@ export class ControlsPanel {
       ambient.update(s.ambient);
     });
     return section('Simulation', speedField.root, ambient.root);
+  }
+
+  /** Each button creates the condition; the cooker then reacts by itself. */
+  private faultSection({ command }: ControlHandlers): HTMLElement {
+    let sensor: SensorCondition = 'ok';
+    let powerCut = false;
+    const setSensor = (condition: SensorCondition) => () => {
+      command({ type: 'setSensor', condition: sensor === condition ? 'ok' : condition });
+    };
+    const noWater = button('fault-no-water', "Retirer l'eau", () => {
+      command({ type: 'removeWater' });
+    });
+    const overfill = button('fault-overfill', 'Trop remplir', () => {
+      command({ type: 'overfill' });
+    });
+    const lid = button('fault-lid', 'Couvercle ouvert', () => {
+      command({ type: 'setLid', open: true });
+    });
+    const disconnected = toggle('fault-sensor-off', 'Capteur débranché', setSensor('disconnected'));
+    const stuck = toggle('fault-sensor-stuck', 'Capteur bloqué', setSensor('stuck'));
+    const power = toggle('fault-power', 'Coupure de courant', () => {
+      command({ type: 'setPowerCut', value: !powerCut });
+    });
+    this.updates.push((s) => {
+      sensor = s.sensorCondition;
+      powerCut = s.powerCut;
+      lid.disabled = s.lidOpen;
+      disconnected.update(sensor === 'disconnected');
+      stuck.update(sensor === 'stuck');
+      power.update(powerCut);
+    });
+    return section(
+      'Pannes',
+      el('div', { class: 'row' }, noWater, overfill),
+      el('div', { class: 'row' }, disconnected.root, stuck.root),
+      el('div', { class: 'row' }, lid, power.root),
+    );
   }
 }

@@ -51,7 +51,7 @@ test('[REQ-33] [REQ-09] the 3D panel and the side panel drive the same cooker', 
   await expect(page.getByTestId('state')).toHaveText('Hors tension');
 });
 
-test('[REQ-34] [REQ-31] load, ambient, lid and pot controls', async () => {
+test('[REQ-34] [REQ-31] [REQ-10] load, ambient, lid and pot controls', async () => {
   const { page } = running;
   await setSlider(page, 'rice', 200);
   await setSlider(page, 'water', 600);
@@ -63,7 +63,7 @@ test('[REQ-34] [REQ-31] load, ambient, lid and pot controls', async () => {
   await expect(page.locator('output[for=water]')).toHaveText('340 mL');
 
   await page.getByTestId('lid').click();
-  await expect(page.getByTestId('lid')).toHaveText('Fermer le couvercle');
+  await expect(page.getByTestId('lid')).toHaveText('Fermer couvercle');
   await page.getByTestId('pot').click();
   await expect(page.getByTestId('sensors')).toContainText('absente');
   await page.getByTestId('plug').click();

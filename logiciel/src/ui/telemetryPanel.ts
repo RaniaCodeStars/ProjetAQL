@@ -9,6 +9,8 @@ const MAX_LINES = 200;
 /** Right panel: state, graph, measures, sensors, actuators and event log. */
 export class TelemetryPanel {
   readonly root: HTMLElement;
+  /** Event log, shown under the 3D view. */
+  readonly journal: HTMLElement;
   private readonly state = el('strong', { 'data-testid': 'state' });
   private readonly detail = el('span', { 'data-testid': 'phase' });
   private readonly elapsed = el('dd', { 'data-testid': 'elapsed' });
@@ -44,8 +46,8 @@ export class TelemetryPanel {
       section('Mesures', this.measures.root),
       section('Capteurs', this.sensors.root),
       section('Actionneurs et protections', this.actuators.root, el('div', { class: 'row' }, this.reset)),
-      el('section', { class: 'grow' }, el('h2', {}, 'Journal'), this.log),
     );
+    this.journal = section('Journal', this.log);
   }
 
   update(s: Snapshot, samples: readonly Sample[], clock: string): void {

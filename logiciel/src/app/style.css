@@ -15,12 +15,16 @@
 html, body { height: 100%; margin: 0; }
 
 #app { display: grid; grid-template-columns: 300px minmax(0, 1fr) 350px; height: 100%; }
+.center { display: grid; grid-template-rows: minmax(0, 1fr) 168px; min-width: 0; }
 #scene { position: relative; min-width: 0; overflow: hidden; }
 #scene canvas { display: block; }
 
 .panel { display: flex; flex-direction: column; overflow-y: auto; background: var(--surface); border: solid var(--line); border-width: 0 1px; }
-section { padding: 11px 16px; border-bottom: 1px solid var(--line); }
-section.grow { flex: 1 0 150px; display: flex; flex-direction: column; min-height: 150px; }
+section { padding: 9px 16px; border-bottom: 1px solid var(--line); }
+.dock { display: grid; grid-template-columns: minmax(290px, 2fr) 3fr; min-height: 0; background: var(--surface); border-top: 1px solid var(--line); }
+.dock section { display: flex; flex-direction: column; min-height: 0; border-bottom: 0; }
+.dock section + section { border-left: 1px solid var(--line); }
+.dock .row { flex: none; margin-top: 0; margin-bottom: 6px; }
 h2 { margin: 0 0 7px; font-size: 13px; font-weight: 600; color: var(--muted); }
 
 .row { display: flex; gap: 6px; margin-top: 6px; }
