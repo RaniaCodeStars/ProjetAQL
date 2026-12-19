@@ -15,8 +15,6 @@ const matrix = read('../documents/traceability.md')
     return { id, modules: modules.split(', '), tests: tests.split(', ') };
   });
 
-const planned = (entry: string): boolean => entry.startsWith('Planned');
-
 describe('[REQ-20] [REQ-23] traceability matrix', () => {
   it('lists every requirement exactly once', () => {
     const required = tableIds(read('../documents/requirements.md'));
@@ -26,10 +24,10 @@ describe('[REQ-20] [REQ-23] traceability matrix', () => {
 
   for (const { id, modules, tests } of matrix) {
     it(`${id} points to existing files and tagged tests`, () => {
-      for (const file of [...modules, ...tests].filter((entry) => !planned(entry))) {
+      for (const file of [...modules, ...tests]) {
         expect(existsSync(path.join(ROOT, file)), file).toBe(true);
       }
-      for (const file of tests.filter((entry) => !planned(entry))) {
+      for (const file of tests) {
         expect(read(file), `${file} has no [${id}] tag`).toContain(`[${id}]`);
       }
     });

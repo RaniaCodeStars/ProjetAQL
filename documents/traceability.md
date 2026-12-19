@@ -7,8 +7,6 @@ requirement it covers, for example `[REQ-10]`.
 `tests/traceability.test.ts` fails if a requirement is missing here, if a file does
 not exist, or if a listed test file does not contain the requirement's tag.
 
-"Planned" marks work in a later milestone. None may remain at delivery.
-
 | REQ | Modules | Tests |
 |---|---|---|
 | REQ-01 | src/sim/profiles.ts, src/sim/controller.ts | tests/sim/cycle.test.ts |
@@ -32,9 +30,9 @@ not exist, or if a listed test file does not contain the requirement's tag.
 | REQ-19 | src/sim/clock.ts, src/sim/simulation.ts | tests/sim/physics.test.ts |
 | REQ-20 | ../documents/traceability.md | tests/traceability.test.ts |
 | REQ-21 | electron/main.ts | tests/e2e/view.spec.ts |
-| REQ-22 | package.json | Planned (milestone 6) |
+| REQ-22 | package.json, electron/main.ts | tests/e2e/package.spec.ts |
 | REQ-23 | ../documents/requirements.md, package.json | tests/traceability.test.ts |
-| REQ-24 | Planned (milestone 6) | Planned |
+| REQ-24 | package.json, electron/main.ts | tests/e2e/package.spec.ts |
 | REQ-25 | src/sim/simulation.ts, eslint.config.js, tsconfig.sim.json | tests/sim/physics.test.ts |
 | REQ-26 | src/sim/random.ts, src/sim/clock.ts, src/sim/simulation.ts | tests/sim/physics.test.ts |
 | REQ-27 | src/sim/stateMachine.ts | tests/sim/stateMachine.test.ts |
