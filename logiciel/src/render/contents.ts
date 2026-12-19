@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { createRandom } from '../sim/random';
 import type { Visuals } from './visuals';
+import { Bubbles, rippleHeight } from './effects';
 import { POT_RADIUS } from './visuals';
 
 const GRAINS = 2600;
@@ -22,9 +23,12 @@ export class PotContents {
   readonly group = new THREE.Group();
   private readonly bed: THREE.Mesh<THREE.CylinderGeometry, THREE.MeshStandardMaterial>;
   private readonly grains: THREE.InstancedMesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>;
-  private readonly water: THREE.Mesh<THREE.CircleGeometry, THREE.MeshPhysicalMaterial>;
+  private readonly water: THREE.Mesh<THREE.BufferGeometry, THREE.MeshPhysicalMaterial>;
+  private readonly bubbles = new Bubbles();
   private readonly layout: Grain[] = [];
   private cooked = -1;
+  private time = 0;
+  private rippling = false;
 
   constructor() {
     this.bed = new THREE.Mesh(
@@ -57,7 +61,7 @@ export class PotContents {
     }
 
     this.water = new THREE.Mesh(
-      new THREE.CircleGeometry(RADIUS, 64).rotateX(-Math.PI / 2),
+      new THREE.RingGeometry(0, RADIUS, 48, 14).rotateX(-Math.PI / 2),
       new THREE.MeshPhysicalMaterial({
         color: 0x8fc7e8,
         transparent: true,
@@ -68,10 +72,10 @@ export class PotContents {
         depthWrite: false,
       }),
     );
-    this.group.add(this.bed, this.grains, this.water);
+    this.group.add(this.bed, this.grains, this.water, this.bubbles.mesh);
   }
 
-  update(visuals: Visuals): void {
+  update(visuals: Visuals, dt: number): void {
     const { riceHeight, waterHeight, riceCooked, brownRice } = visuals;
     const hasRice = riceHeight > 0.001;
     this.bed.visible = hasRice;
@@ -86,6 +90,21 @@ export class PotContents {
     }
     this.water.visible = waterHeight > 0.001;
     this.water.position.y = waterHeight;
+    this.time += dt;
+    this.ripple(this.water.visible ? visuals.bubbles : 0);
+    // Once the rice rises above the water, bubbles break through its surface.
+    this.bubbles.update(visuals.bubbles, Math.max(waterHeight, riceHeight), dt);
+  }
+
+  private ripple(amount: number): void {
+    if (amount === 0 && !this.rippling) return;
+    this.rippling = amount > 0;
+    const position = this.water.geometry.getAttribute('position');
+    for (let i = 0; i < position.count; i += 1) {
+      position.setY(i, rippleHeight(position.getX(i), position.getZ(i), this.time, amount));
+    }
+    position.needsUpdate = true;
+    this.water.geometry.computeVertexNormals();
   }
 
   /** Cooked grains are plumper and sit more loosely. */

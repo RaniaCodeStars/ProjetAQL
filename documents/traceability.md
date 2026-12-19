@@ -42,7 +42,7 @@ not exist, or if a listed test file does not contain the requirement's tag.
 | REQ-29 | src/sim/controller.ts | tests/sim/cycle.test.ts, tests/e2e/controls.spec.ts |
 | REQ-30 | src/render/scene.ts, src/render/cookerModel.ts | tests/e2e/view.spec.ts |
 | REQ-31 | src/render/scene.ts, src/render/contents.ts, src/render/visuals.ts | tests/render/visuals.test.ts, tests/e2e/controls.spec.ts |
-| REQ-32 | src/render/visuals.ts | tests/render/visuals.test.ts |
+| REQ-32 | src/render/visuals.ts, src/render/effects.ts, src/render/contents.ts, src/render/controlPanel.ts | tests/render/visuals.test.ts, tests/render/effects.test.ts |
 | REQ-33 | src/sim/simulation.ts, src/render/scene.ts, src/ui/controls.ts, src/app/main.ts | tests/sim/stateMachine.test.ts, tests/e2e/controls.spec.ts |
 | REQ-34 | src/sim/simulation.ts, src/sim/clock.ts, src/ui/controls.ts | tests/sim/physics.test.ts, tests/e2e/controls.spec.ts |
 | REQ-35 | src/sim/profiles.ts, src/sim/plant.ts, src/ui/controls.ts | tests/sim/cycle.test.ts, tests/ui/ui.test.ts |

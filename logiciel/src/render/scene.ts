@@ -4,9 +4,10 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import type { Snapshot } from '../sim/types';
 import { PotContents } from './contents';
 import { ControlPanel, type PanelButton } from './controlPanel';
-import { createCookerModel, POT_FLOOR } from './cookerModel';
+import { createCookerModel, POT_FLOOR, RIM_HEIGHT } from './cookerModel';
+import { BoilOver, rattleAngle, Steam } from './effects';
 import { PowerCord } from './powerCord';
-import { toVisuals } from './visuals';
+import { POT_DEPTH, POT_RADIUS, toVisuals } from './visuals';
 
 export type SceneAction = PanelButton | 'toggleLid' | 'togglePot' | 'togglePlug';
 
@@ -26,6 +27,10 @@ export class CookerScene {
   private readonly panel = new ControlPanel();
   private readonly cord = new PowerCord();
   private readonly contents = new PotContents();
+  private readonly steam = new Steam();
+  private readonly boilOver = new BoilOver(RIM_HEIGHT);
+  private readonly steamOrigin = new THREE.Vector3();
+  private time = 0;
   private readonly targets: THREE.Object3D[];
   private lidOpening = 0;
   private potAside = 0;
@@ -41,7 +46,7 @@ export class CookerScene {
     this.renderer.toneMappingExposure = 0.95;
     host.append(this.renderer.domElement);
 
-    this.scene.background = new THREE.Color(0xe4e9ef);
+    this.scene.background = new THREE.Color(0x9aabbb);
     const pmrem = new THREE.PMREMGenerator(this.renderer);
     this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     this.scene.environmentIntensity = 0.55;
@@ -53,7 +58,7 @@ export class CookerScene {
     this.panel.group.rotation.x = -0.16;
     this.model.root.add(this.panel.group);
     this.model.pot.add(this.contents.group);
-    this.scene.add(this.model.root, this.cord.group);
+    this.scene.add(this.model.root, this.cord.group, this.steam.group, this.boilOver.group);
     this.model.lid.userData['action'] = 'toggleLid';
     this.model.pot.userData['action'] = 'togglePot';
     this.targets = [this.model.root, this.cord.group];
@@ -75,8 +80,9 @@ export class CookerScene {
 
   update(snapshot: Snapshot, dt: number): void {
     const visuals = toVisuals(snapshot);
+    this.time += dt;
     this.lidOpening = approach(this.lidOpening, visuals.lidOpen ? 1 : 0, dt * 1.6);
-    this.model.lid.rotation.x = LID_OPEN_ANGLE * smooth(this.lidOpening);
+    this.model.lid.rotation.x = LID_OPEN_ANGLE * smooth(this.lidOpening) + rattleAngle(visuals.lidRattle, this.time);
 
     // A pot at rest waits for the lid to be clear before it moves.
     const potTarget = visuals.potPresent ? 0 : 1;
@@ -89,7 +95,16 @@ export class CookerScene {
     this.model.heater.emissiveIntensity = visuals.heaterGlow * 1.2;
     this.panel.update(visuals, dt);
     this.cord.update(visuals.plugged, visuals.plug, dt);
-    this.contents.update(visuals);
+    this.contents.update(visuals, dt);
+    this.boilOver.update(visuals.boilOver, dt);
+    if (this.lidOpening > 0.15 || this.potAside > 0) {
+      this.model.pot.getWorldPosition(this.steamOrigin);
+      this.steamOrigin.y += POT_DEPTH * 0.6;
+      this.steam.update(visuals.steam, this.steamOrigin, POT_RADIUS * 0.75, dt);
+    } else {
+      this.model.vent.getWorldPosition(this.steamOrigin);
+      this.steam.update(visuals.steam, this.steamOrigin, 0.05, dt);
+    }
     this.controls.update();
     this.renderer.render(this.scene, this.camera);
   }
