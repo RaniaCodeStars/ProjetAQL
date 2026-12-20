@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-electron/
+release/
+test-results/
+playwright-report/
+*.tsbuildinfo
+# Originals kept beside the repository; documents/project.pdf is the tracked copy
+/project.pdf
+/*.docx
