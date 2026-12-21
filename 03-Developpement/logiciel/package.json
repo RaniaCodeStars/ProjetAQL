@@ -1,0 +1,65 @@
+{
+  "name": "cuiseur-de-riz",
+  "productName": "Cuiseur de riz",
+  "version": "1.0.0",
+  "description": "Simulateur 3D d'un cuiseur de riz",
+  "author": "Road Runner",
+  "private": true,
+  "type": "module",
+  "main": "dist-electron/main.cjs",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.187.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "eslint": "^10.17.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2",
+    "three": "^0.187.0"
+  },
+  "scripts": {
+    "postinstall": "install-electron",
+    "dev": "node scripts/dev.mjs",
+    "build": "vite build && vite build --config vite.main.config.ts",
+    "start": "npm run build && electron .",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.sim.json",
+    "lint": "eslint .",
+    "test": "node scripts/vitest.mjs run",
+    "test:watch": "node scripts/vitest.mjs",
+    "test:e2e": "npm run build && playwright test",
+    "dist": "npm run build && electron-builder --win nsis --x64 --publish never",
+    "test:package": "node scripts/test-package.mjs"
+  },
+  "build": {
+    "appId": "com.roadrunner.cuiseurderiz",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**",
+      "dist-electron/**",
+      "package.json"
+    ],
+    "electronLanguages": [
+      "fr",
+      "en-US"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Cuiseur-de-riz-Setup-${version}.${ext}"
+    }
+  }
+}
