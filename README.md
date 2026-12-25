@@ -39,11 +39,9 @@ Le projet est réalisé par une équipe de six membres de la société **Road Ru
 - `08-Livrables_Finaux/` : versions finales destinées à la livraison.
 - `09-References/` : normes et références documentaires.
 
-## 5. Technologies utilisées
 
-À compléter selon les technologies réellement retenues pour le projet.
 
-## 6. Gestion des versions
+## 5. Gestion des versions
 
 Les documents et composants du projet sont soumis à une gestion de configuration et à un suivi des versions conformément à la stratégie de gestion de configuration définie dans le plan de projet.
 
@@ -63,10 +61,10 @@ Les documents et composants du projet sont soumis à une gestion de configuratio
 
 Cette organisation garantit la traçabilité des modifications, la disponibilité des versions et la cohérence des éléments livrés au client.
 
-## 7. Installation et exécution
+## 6. Installation et exécution
 
 Les instructions d'installation, de configuration et d'exécution seront ajoutées après la stabilisation de l'environnement logiciel.
 
-## 8. Livraison
+## 7. Livraison
 
 Les livrables finaux seront regroupés dans `08-Livrables_Finaux/`, conformément aux directives de livraison du projet.
